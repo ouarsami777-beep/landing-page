@@ -1,0 +1,140 @@
+/* Palette utilisée partout :
+   bleu foncé #1e3a5f, bleu clair #4a90d9, gris très clair #f4f6f8, blanc */
+
+body {
+  font-family: Arial, sans-serif;
+  color: #333333;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ---------- HEADER + NAVIGATION (Flexbox) ---------- */
+.site-header {
+  background-color: #1e3a5f;
+  padding: 15px 0;
+}
+
+.nav-bar {
+  display: flex;
+  justify-content: space-between; /* logo à gauche, liens à droite */
+  align-items: center;
+}
+
+.logo {
+  color: white;
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+}
+
+.nav-links a:hover {
+  color: #4a90d9;
+}
+
+/* ---------- HERO (Flexbox) ---------- */
+.hero {
+  background-color: #f4f6f8;
+  padding: 60px 0;
+}
+
+.hero-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.hero-text {
+  flex: 1;
+}
+
+.hero-text h1 {
+  color: #1e3a5f;
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+.hero-box {
+  flex: 1;
+  background-color: #4a90d9;
+  color: white;
+  text-align: center;
+  padding: 60px 20px;
+  border-radius: 10px;
+  font-size: 1.3rem;
+}
+
+/* ---------- FEATURES (CSS Grid) ---------- */
+.features {
+  padding: 60px 0;
+}
+
+.features h2 {
+  text-align: center;
+  color: #1e3a5f;
+  margin-bottom: 30px;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 colonnes égales */
+  gap: 25px;
+}
+
+.card-feature {
+  background-color: white;
+  border: 2px solid #4a90d9;
+  border-radius: 8px;
+  padding: 25px;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.card-feature:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* ---------- FOOTER ---------- */
+.site-footer {
+  background-color: #1e3a5f;
+  color: white;
+  text-align: center;
+  padding: 20px 0;
+}
+
+.site-footer a {
+  color: #cfe3f7;
+}
+
+/* ---------- RESPONSIVE ---------- */
+/* Sur écran moyen : le hero passe en colonne */
+@media (max-width: 768px) {
+  .hero-content {
+    flex-direction: column;
+  }
+
+  /* Les 3 cartes passent sur une seule colonne */
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-bar {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
